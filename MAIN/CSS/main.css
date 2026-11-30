@@ -72,6 +72,14 @@ summary:hover { text-decoration:underline; }
 .odd-facts dd { margin:0; }
 .mark { color: var(--warm);}
 section { scroll-margin-top:1rem; }
+.short-embed {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  border-radius: 12px;
+}
 
 
 @media (max-width: 600px) {
