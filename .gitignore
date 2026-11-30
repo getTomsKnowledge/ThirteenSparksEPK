@@ -1,0 +1,40 @@
+# Dependency directories
+node_modules/
+venv/
+.venv/
+
+# Build and distribution outputs
+dist/
+build/
+out/
+*.min.js
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs and runtime data
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Cache and temporary files
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# IDE and editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Scrapbooks:
+*.ipynb
