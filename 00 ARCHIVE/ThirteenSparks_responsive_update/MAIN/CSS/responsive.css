@@ -1,0 +1,129 @@
+/* Thirteen Sparks: responsive layer
+   Load AFTER MAIN/CSS/main.css. Keep your original theme and palette.
+   No JavaScript; tested by design at phone, tablet and desktop widths. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 0; overflow-wrap: break-word; }
+img, video { max-width: 100%; }
+
+/* Keep the content centered with breathing room as the viewport changes. */
+main {
+  width: min(100% - 2rem, 1100px);
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+main > section { scroll-margin-top: 5rem; }
+main > section, .hero { min-width: 0; }
+
+/* Navigation stays compact on desktop and wraps cleanly on phones. */
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(.25rem, 1.5vw, 1.25rem);
+  padding: .65rem clamp(1rem, 3vw, 2rem);
+}
+.topnav a { float: none; white-space: nowrap; }
+
+/* Existing layout: portrait on LEFT, text on RIGHT. */
+.hero {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+}
+.hero-text { flex: 1 1 0; min-width: 0; }
+.hero h1 {
+  font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+  line-height: 1.08;
+  overflow-wrap: normal;
+}
+.hero-tagline {
+  margin: .75rem 0 1rem;
+  padding-left: clamp(0rem, 2vw, 1.5rem);
+  line-height: 1.6;
+}
+.hero-actions {
+  padding-left: clamp(0rem, 2vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: baseline;
+}
+.artist-photo {
+  display: block;
+  flex: 0 0 clamp(110px, 27%, 250px);
+  width: clamp(110px, 27%, 250px);
+  max-width: 33%;
+  height: clamp(115px, 14vw, 185px);
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* Three album covers on desktop, two on tablet, one on small phones. */
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 2.5vw, 1.5rem);
+}
+.record-card { min-width: 0; }
+.record-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.record-card h3 { overflow-wrap: anywhere; }
+
+/* The video fills its container while maintaining a true 16:9 frame. */
+.video-frame {
+  width: min(100%, 800px);
+  aspect-ratio: 16 / 9;
+  margin-block: 1rem;
+}
+.video-frame iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { gap: 1rem; }
+}
+
+@media (max-width: 520px) {
+  main { width: min(100% - 1.25rem, 1100px); }
+  .topnav { justify-content: center; }
+  .topnav a { padding: .55rem .7rem; }
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .8rem;
+    padding: 1rem;
+  }
+  .artist-photo {
+    order: -1;
+    align-self: flex-start;
+    flex: none;
+    width: min(42%, 155px);
+    max-width: none;
+    height: clamp(110px, 30vw, 155px);
+  }
+  .hero-text { flex: none; width: 100%; }
+  .hero h1 { font-size: clamp(1.65rem, 7.7vw, 2.45rem); }
+  .hero-tagline, .hero-actions { padding-left: 0; }
+  .hero-tagline br { display: none; }
+  .record-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
